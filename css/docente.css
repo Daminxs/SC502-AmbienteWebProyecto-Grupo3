@@ -1,0 +1,1490 @@
+/* =====================================================
+   CAMPUS VIRTUAL UNIVERSITARIO
+   PANEL DEL DOCENTE
+   Diseño institucional compartido.
+   Basado en el módulo de Nicole Delgado.
+   ===================================================== */
+
+/* 1. VARIABLES Y CONFIGURACIÓN GENERAL */
+
+.pagina-docente {
+    --docente-principal: var(--color-principal, #17365d);
+    --docente-hover: var(--color-principal-hover, #2a4d77);
+    --docente-texto: var(--color-texto, #263247);
+    --docente-secundario: var(--color-secundario, #526277);
+    --docente-superficie: var(--color-superficie, #ffffff);
+    --docente-borde: var(--color-borde, #dce5ef);
+
+    --docente-fondo: #f4f7fb;
+    --docente-radio: 12px;
+    --docente-ancho-menu: 250px;
+
+    --docente-verde: #166534;
+    --docente-verde-fondo: #dcfce7;
+
+    --docente-rojo: #991b1b;
+    --docente-rojo-fondo: #fee2e2;
+
+    --docente-naranja: #92400e;
+    --docente-naranja-fondo: #fef3c7;
+
+    --docente-morado: #6b21a8;
+    --docente-morado-fondo: #f3e8ff;
+
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--docente-fondo);
+    color: var(--docente-texto);
+    font-size: 14px;
+}
+
+.pagina-docente *,
+.pagina-docente *::before,
+.pagina-docente *::after {
+    box-sizing: border-box;
+}
+
+.pagina-docente a {
+    color: var(--docente-principal);
+    text-decoration: none;
+}
+
+.pagina-docente a:hover {
+    color: var(--docente-hover);
+}
+
+.pagina-docente button:focus-visible,
+.pagina-docente a:focus-visible {
+    outline: 3px solid #709ad0;
+    outline-offset: 3px;
+}
+
+
+/* 2. ESTRUCTURA GENERAL DEL PANEL */
+
+.pagina-docente .contenedor-panel {
+    display: grid;
+    grid-template-columns:
+        var(--docente-ancho-menu)
+        minmax(0, 1fr);
+    min-height: 100vh;
+    width: 100%;
+}
+
+.pagina-docente .area-principal {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pagina-docente .contenido-modulo {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 30px;
+    margin: 0;
+}
+
+
+/* 3. MENÚ LATERAL */
+
+.pagina-docente .menu-lateral {
+    position: sticky;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    min-height: 0;
+
+    padding: 22px 16px;
+    margin: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background-color: var(--docente-principal);
+    color: #ffffff;
+
+    transform: none;
+    z-index: 1030;
+}
+
+.pagina-docente .marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 6px 24px;
+    margin: 0 0 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+
+.pagina-docente .marca-icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, .12);
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.pagina-docente .marca-texto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pagina-docente .marca-texto strong {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pagina-docente .marca-texto span {
+    margin-top: 3px;
+    color: #cedbed;
+    font-size: 12px;
+}
+
+
+/* 4. INFORMACIÓN DEL USUARIO */
+
+.pagina-docente .informacion-usuario {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 8px;
+    margin-bottom: 20px;
+    min-width: 0;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, .07);
+}
+
+.pagina-docente .informacion-usuario > div:last-child {
+    min-width: 0;
+}
+
+.pagina-docente .avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #e8eef7;
+    color: var(--docente-principal);
+    font-size: 20px;
+}
+
+.pagina-docente .informacion-usuario strong {
+    display: block;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .informacion-usuario span {
+    display: block;
+    margin-top: 3px;
+    color: #cedbed;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   5. ENLACES DE NAVEGACIÓN
+   Corrección de compatibilidad con panel.css
+   ===================================================== */
+
+.pagina-docente .menu {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+}
+
+.pagina-docente .menu-titulo {
+    display: block;
+    padding: 18px 10px 8px;
+    color: #bdcde0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pagina-docente .menu-lateral .enlace-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 11px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 12px 10px;
+
+    border: 0;
+    border-radius: 8px;
+
+    color: #e2ebf5;
+    background-color: transparent;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: left;
+    text-decoration: none;
+
+    transition:
+        background-color .18s ease,
+        color .18s ease;
+}
+
+/* Los iconos mantienen su tamaño. */
+
+.pagina-docente .menu-lateral .enlace-menu i {
+    display: inline-block;
+    flex: 0 0 20px;
+    width: 20px;
+    min-width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* CORRECCIÓN PRINCIPAL:
+   panel.css establece width: 19px para los span.
+   En el docente, el span contiene el texto del menú.
+*/
+
+.pagina-docente .menu-lateral .enlace-menu span {
+    display: block;
+    flex: 1 1 auto;
+
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+
+    text-align: left;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.pagina-docente .menu-lateral .enlace-menu:hover {
+    background-color: rgba(255, 255, 255, .10);
+    color: #ffffff;
+}
+
+.pagina-docente .menu-lateral .enlace-menu.active,
+.pagina-docente .menu-lateral .enlace-menu.activo,
+.pagina-docente .menu-lateral .enlace-menu[aria-current="page"] {
+    background-color: #2a4d77;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.pagina-docente .cerrar-sesion {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+}
+
+.pagina-docente .menu-lateral .enlace-salir {
+    color: #ffffff;
+}
+
+.pagina-docente .menu-lateral .enlace-salir:hover {
+    background-color: rgba(255, 255, 255, .12);
+}
+
+
+/* 6. BARRA SUPERIOR */
+
+.pagina-docente .barra-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    min-height: 76px;
+
+    padding: 16px 30px;
+    margin: 0;
+
+    background-color: var(--docente-superficie);
+    border-bottom: 1px solid var(--docente-borde);
+    text-align: left;
+}
+
+.pagina-docente .barra-superior strong {
+    color: var(--docente-texto);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pagina-docente .usuario-superior {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    min-width: 0;
+    text-align: right;
+}
+
+.pagina-docente .usuario-superior strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .usuario-superior .small {
+    color: var(--docente-secundario);
+    font-size: 12px;
+}
+
+.pagina-docente .avatar-pequeno {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e8eef7;
+    color: var(--docente-principal);
+    font-size: 18px;
+}
+
+.pagina-docente .boton-menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    padding: 0;
+    font-size: 22px;
+}
+
+
+/* 7. ENCABEZADOS DE PÁGINA Y MÓDULO */
+
+.pagina-docente .encabezado-pagina {
+    padding: 0;
+    margin: 0 0 26px;
+}
+
+.pagina-docente .encabezado-pagina h1 {
+    margin: 0 0 8px;
+    color: var(--docente-texto);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.pagina-docente .encabezado-pagina p {
+    margin: 0;
+    color: var(--docente-secundario);
+    font-size: 14px;
+}
+
+.pagina-docente .encabezado-modulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.pagina-docente .encabezado-modulo h2 {
+    margin: 0 0 7px;
+    color: var(--docente-texto);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.pagina-docente .encabezado-modulo p {
+    margin: 0;
+    color: var(--docente-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* 8. TARJETA DE BIENVENIDA */
+
+.pagina-docente .bienvenida {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    min-height: 185px;
+    padding: 30px;
+    margin: 0 0 25px;
+
+    border: 0;
+    border-radius: var(--docente-radio);
+
+    background: linear-gradient(
+        110deg,
+        #17365d,
+        #315b86
+    );
+
+    color: #ffffff;
+}
+
+.pagina-docente .bienvenida > div:first-child {
+    min-width: 0;
+}
+
+.pagina-docente .etiqueta-bienvenida {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #d7e5f6;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.pagina-docente .bienvenida h2 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .bienvenida p {
+    max-width: 670px;
+    margin: 0;
+    color: #edf4fc;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pagina-docente .icono-bienvenida {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 105px;
+    height: 105px;
+    border-radius: 24px;
+    background-color: rgba(255, 255, 255, .10);
+    color: #e1edfb;
+    font-size: 56px;
+}
+
+
+/* 9. INDICADORES DEL DASHBOARD */
+
+.pagina-docente .estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0;
+    margin: 0 0 25px;
+    border: 0;
+    background-color: transparent;
+}
+
+.pagina-docente .tarjeta-estadistica {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+    min-height: 128px;
+    padding: 19px;
+    border: 1px solid var(--docente-borde);
+    border-radius: var(--docente-radio);
+    background-color: var(--docente-superficie);
+    box-shadow: 0 2px 7px rgba(23, 54, 93, .04);
+}
+
+.pagina-docente .tarjeta-estadistica > div:last-child {
+    min-width: 0;
+}
+
+.pagina-docente .estadistica-icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.pagina-docente .estadistica-icono.azul {
+    background-color: #e4edf9;
+    color: #1d4e89;
+}
+
+.pagina-docente .estadistica-icono.verde {
+    background-color: var(--docente-verde-fondo);
+    color: var(--docente-verde);
+}
+
+.pagina-docente .estadistica-icono.naranja {
+    background-color: var(--docente-naranja-fondo);
+    color: var(--docente-naranja);
+}
+
+.pagina-docente .estadistica-icono.morado {
+    background-color: var(--docente-morado-fondo);
+    color: var(--docente-morado);
+}
+
+.pagina-docente .tarjeta-estadistica span {
+    display: block;
+    color: var(--docente-secundario);
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .tarjeta-estadistica h3 {
+    margin: 7px 0;
+    color: var(--docente-principal);
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.pagina-docente .tarjeta-estadistica p {
+    margin: 0;
+    color: var(--docente-secundario);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* 10. PANELES ACADÉMICOS */
+
+.pagina-docente .panel-docente {
+    min-width: 0;
+    padding: 22px;
+    margin: 0;
+    border: 1px solid var(--docente-borde);
+    border-radius: var(--docente-radio);
+    background-color: var(--docente-superficie);
+    box-shadow: 0 2px 7px rgba(23, 54, 93, .035);
+}
+
+.pagina-docente .titulo-panel {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 18px;
+    color: var(--docente-texto);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pagina-docente .titulo-panel i {
+    color: var(--docente-principal);
+}
+
+
+/* 11. LISTAS DEL DASHBOARD */
+
+.pagina-docente .lista-docente {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.pagina-docente .lista-docente li {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--docente-borde);
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .lista-docente li:first-child {
+    padding-top: 4px;
+}
+
+.pagina-docente .lista-docente li:last-child {
+    padding-bottom: 4px;
+    border-bottom: 0;
+}
+
+.pagina-docente .lista-docente li a,
+.pagina-docente .lista-docente li strong {
+    color: var(--docente-principal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-docente .lista-docente li a:hover {
+    text-decoration: underline;
+}
+
+.pagina-docente .lista-docente small {
+    display: block;
+    margin-top: 7px;
+    color: var(--docente-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pagina-docente .lista-vacia {
+    padding: 22px 12px;
+    color: var(--docente-secundario);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* 12. SELECTORES DE CURSOS Y ACTIVIDADES */
+
+.pagina-docente .selector-curso {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+}
+
+.pagina-docente .selector-curso label {
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.pagina-docente .selector-curso .form-select {
+    flex: 1;
+    min-width: 0;
+    max-width: 680px;
+}
+
+.pagina-docente .selector-actividad {
+    min-width: min(100%, 230px);
+    max-width: 420px;
+}
+
+
+/* 13. TARJETAS DE CURSOS */
+
+.pagina-docente .rejilla-cursos {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 310px), 1fr)
+        );
+    gap: 20px;
+}
+
+.pagina-docente .tarjeta-curso {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid var(--docente-borde);
+    border-top: 4px solid var(--docente-principal);
+    border-radius: var(--docente-radio);
+    background-color: var(--docente-superficie);
+    box-shadow: 0 2px 7px rgba(23, 54, 93, .035);
+}
+
+.pagina-docente .tarjeta-curso .codigo {
+    color: var(--docente-principal);
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .tarjeta-curso h4 {
+    margin: 17px 0 9px;
+    color: var(--docente-texto);
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .tarjeta-curso p {
+    margin: 0 0 11px;
+    color: var(--docente-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .datos-curso {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 17px 0;
+    margin: 7px 0 17px;
+    border-top: 1px solid var(--docente-borde);
+    border-bottom: 1px solid var(--docente-borde);
+}
+
+.pagina-docente .datos-curso span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--docente-secundario);
+    font-size: 13px;
+}
+
+.pagina-docente .datos-curso i {
+    color: var(--docente-principal);
+}
+
+.pagina-docente .accesos-curso {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: auto;
+}
+
+.pagina-docente .accesos-curso .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 12px;
+}
+
+
+/* 14. TABLAS ACADÉMICAS */
+
+.pagina-docente .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--docente-borde);
+    border-radius: 9px;
+}
+
+.pagina-docente .table {
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--docente-texto);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.pagina-docente .table thead th {
+    padding: 15px 13px;
+    border-bottom: 1px solid var(--docente-borde);
+    background-color: #edf2f8;
+    color: var(--docente-secundario);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: .2px;
+}
+
+.pagina-docente .table tbody td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #edf0f4;
+    background-color: #ffffff;
+    color: var(--docente-texto);
+    vertical-align: middle;
+}
+
+.pagina-docente .table tbody tr:hover td {
+    background-color: #f7f9fc;
+}
+
+.pagina-docente .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pagina-docente .table td:first-child {
+    min-width: 175px;
+}
+
+.pagina-docente .table td strong {
+    color: var(--docente-texto);
+    font-weight: 700;
+}
+
+.pagina-docente .table td a {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pagina-docente .table td a:hover {
+    text-decoration: underline;
+}
+
+.pagina-docente .mensaje-sin-usuarios {
+    padding: 30px 15px;
+    color: var(--docente-secundario);
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* 15. ESTADOS ACADÉMICOS */
+
+.pagina-docente .estado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.pagina-docente .estado.activo,
+.pagina-docente .estado.entregada {
+    background-color: var(--docente-verde-fondo);
+    color: var(--docente-verde);
+}
+
+.pagina-docente .estado.inactivo {
+    background-color: #e9edf3;
+    color: #475569;
+}
+
+.pagina-docente .estado.pendiente {
+    background-color: var(--docente-naranja-fondo);
+    color: var(--docente-naranja);
+}
+
+.pagina-docente .estado.neutro {
+    background-color: #e8eef7;
+    color: #41546d;
+}
+
+
+/* 16. BOTONES GENERALES */
+
+.pagina-docente .btn {
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    transition:
+        background-color .18s ease,
+        border-color .18s ease,
+        color .18s ease;
+}
+
+.pagina-docente .btn-primary {
+    border-color: var(--docente-principal);
+    background-color: var(--docente-principal);
+    color: #ffffff;
+}
+
+.pagina-docente .btn-primary:hover,
+.pagina-docente .btn-primary:active {
+    border-color: var(--docente-hover);
+    background-color: var(--docente-hover);
+    color: #ffffff;
+}
+
+.pagina-docente .btn-secondary {
+    border-color: #e3eaf3;
+    background-color: #e9eef5;
+    color: #34455c;
+}
+
+.pagina-docente .btn-secondary:hover,
+.pagina-docente .btn-secondary:active {
+    border-color: #cdd9e7;
+    background-color: #dce5ef;
+    color: var(--docente-principal);
+}
+
+.pagina-docente .btn-outline-secondary {
+    border-color: var(--docente-borde);
+    background-color: #ffffff;
+    color: var(--docente-principal);
+}
+
+.pagina-docente .btn-outline-secondary:hover {
+    border-color: #bac8d8;
+    background-color: #edf2f8;
+    color: var(--docente-principal);
+}
+
+.pagina-docente .btn-sm {
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+.pagina-docente .btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+/* 17. BOTONES DE ACCIÓN */
+
+.pagina-docente .accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 2px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background-color .18s ease,
+        border-color .18s ease;
+}
+
+.pagina-docente .accion.editar {
+    background-color: #e4edf9;
+    color: #1d4e89;
+}
+
+.pagina-docente .accion.editar:hover {
+    background-color: #d0e0f4;
+}
+
+.pagina-docente .accion.activar {
+    background-color: var(--docente-verde-fondo);
+    color: var(--docente-verde);
+}
+
+.pagina-docente .accion.activar:hover {
+    background-color: #bbf7d0;
+}
+
+.pagina-docente .accion.desactivar {
+    background-color: var(--docente-rojo-fondo);
+    color: var(--docente-rojo);
+}
+
+.pagina-docente .accion.desactivar:hover {
+    background-color: #fecaca;
+}
+
+.pagina-docente .accion.ver {
+    background-color: #edf2f8;
+    color: var(--docente-principal);
+}
+
+.pagina-docente .accion.ver:hover {
+    background-color: #dce5ef;
+    text-decoration: none;
+}
+
+.pagina-docente .accion:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+
+/* 18. FORMULARIOS */
+
+.pagina-docente .form-label {
+    margin-bottom: 8px;
+    color: var(--docente-texto);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-docente .form-control,
+.pagina-docente .form-select {
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #bac8d8;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--docente-texto);
+    font-size: 13px;
+}
+
+.pagina-docente .form-select {
+    padding-right: 34px;
+}
+
+.pagina-docente .form-control:focus,
+.pagina-docente .form-select:focus {
+    border-color: var(--docente-principal);
+    outline: none;
+    box-shadow: 0 0 0 3px #d7e8fa;
+}
+
+.pagina-docente .form-control:disabled,
+.pagina-docente .form-select:disabled {
+    background-color: #edf1f6;
+    cursor: not-allowed;
+}
+
+.pagina-docente textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.pagina-docente .form-text {
+    margin-top: 7px;
+    color: var(--docente-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* 19. VENTANAS MODALES */
+
+.pagina-docente .modal-content {
+    overflow: hidden;
+    border: 1px solid var(--docente-borde);
+    border-radius: var(--docente-radio);
+    background-color: var(--docente-superficie);
+    color: var(--docente-texto);
+    box-shadow: 0 15px 50px rgba(23, 54, 93, .16);
+}
+
+.pagina-docente .modal-header {
+    padding: 20px 23px;
+    border-bottom: 1px solid var(--docente-borde);
+}
+
+.pagina-docente .modal-title {
+    color: var(--docente-texto);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pagina-docente .modal-body {
+    padding: 23px;
+}
+
+.pagina-docente .modal-footer {
+    gap: 7px;
+    padding: 16px 23px;
+    border-top: 1px solid var(--docente-borde);
+    background-color: #f8fafc;
+}
+
+
+/* 20. MATERIALES Y CONTENIDOS */
+
+.pagina-docente .texto-corto {
+    max-width: 260px;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pagina-docente .contenido-entrega {
+    max-height: 260px;
+    padding: 15px;
+    overflow-y: auto;
+    border: 1px solid var(--docente-borde);
+    border-radius: 8px;
+    background-color: #f4f7fb;
+    color: var(--docente-texto);
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .contenido-entrega a {
+    color: #1d4e89;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente #archivoActual {
+    overflow-wrap: anywhere;
+}
+
+
+/* 21. CALIFICACIONES */
+
+.pagina-docente .nota-celda {
+    color: var(--docente-principal);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.pagina-docente #tablaCalificaciones td:not(:first-child) {
+    white-space: nowrap;
+}
+
+.pagina-docente #tablaCalificaciones .texto-corto {
+    max-width: 220px;
+}
+
+.pagina-docente #encabezadoCalificaciones small {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--docente-secundario);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+
+/* 22. BARRA DE PESO PORCENTUAL */
+
+.pagina-docente .progress {
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #e7edf5;
+}
+
+.pagina-docente .progress-bar {
+    border-radius: 10px;
+    background-color: var(--docente-principal);
+    transition: width .3s ease;
+}
+
+.pagina-docente .progress-bar.completo {
+    background-color: #26734d;
+}
+
+.pagina-docente #valorTotal {
+    color: var(--docente-principal);
+    font-weight: 700;
+}
+
+
+/* 23. MENSAJES E INFORMACIÓN */
+
+.pagina-docente #mensaje:empty {
+    display: none;
+}
+
+.pagina-docente #mensaje.alert {
+    margin-bottom: 23px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.pagina-docente .alert-success {
+    border-color: #b7e4c7;
+    background-color: #eaf7ee;
+    color: #166534;
+}
+
+.pagina-docente .alert-danger {
+    border-color: #fecaca;
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+.pagina-docente .alert-warning {
+    border-color: #f3d493;
+    background-color: #fff8e5;
+    color: #854d0e;
+}
+
+.pagina-docente .alert-info {
+    border-color: #c7d9ee;
+    background-color: #edf4fc;
+    color: #1d4e89;
+}
+
+.pagina-docente .nota-informativa {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 0;
+    color: var(--docente-secundario);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.pagina-docente .nota-informativa i {
+    flex-shrink: 0;
+    color: var(--docente-principal);
+}
+
+
+/* 24. PIE DE PÁGINA */
+
+.pagina-docente .pie-pagina {
+    width: 100%;
+    padding: 20px 30px;
+    margin-top: auto;
+    border-top: 1px solid var(--docente-borde);
+    background-color: var(--docente-superficie);
+    color: var(--docente-secundario);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* 25. DISEÑO RESPONSIVO: PANTALLAS MEDIANAS */
+
+@media (max-width: 1450px) {
+
+    .pagina-docente .estadisticas {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1100px) {
+
+    .pagina-docente {
+        --docente-ancho-menu: 220px;
+    }
+
+    .pagina-docente .contenido-modulo {
+        padding: 24px;
+    }
+
+    .pagina-docente .barra-superior {
+        padding: 15px 24px;
+    }
+
+    .pagina-docente .tarjeta-estadistica {
+        padding: 17px;
+    }
+
+    .pagina-docente .panel-docente {
+        padding: 18px;
+    }
+}
+
+
+/* 26. DISEÑO RESPONSIVO: TABLETAS Y MÓVILES */
+
+@media (max-width: 900px) {
+
+    .pagina-docente .contenedor-panel {
+        display: block;
+    }
+
+    .pagina-docente .area-principal {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .pagina-docente .menu-lateral {
+        position: fixed;
+        top: 0;
+        right: auto;
+        bottom: 0;
+        left: 0;
+
+        display: flex;
+        width: min(285px, 85vw);
+
+        height: 100vh;
+        height: 100dvh;
+
+        overflow-y: auto;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition:
+            transform .25s ease,
+            visibility .25s ease;
+
+        box-shadow: 5px 0 20px rgba(23, 54, 93, .15);
+    }
+
+    .pagina-docente .menu-lateral.abierto {
+        display: flex;
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .pagina-docente .boton-menu {
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    .pagina-docente .barra-superior {
+        min-height: 68px;
+        padding: 13px 20px;
+    }
+
+    .pagina-docente .contenido-modulo {
+        padding: 20px;
+    }
+
+    .pagina-docente .estadisticas {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .pagina-docente .selector-curso {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .pagina-docente .contenido-modulo {
+        padding: 16px;
+    }
+
+    .pagina-docente .barra-superior {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .pagina-docente .barra-superior strong {
+        font-size: 12px;
+    }
+
+    .pagina-docente .barra-superior .small {
+        font-size: 10px;
+    }
+
+    .pagina-docente .usuario-superior > div:first-child {
+        display: none;
+    }
+
+    .pagina-docente .avatar-pequeno {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .pagina-docente .encabezado-pagina {
+        margin-bottom: 20px;
+    }
+
+    .pagina-docente .encabezado-pagina h1 {
+        font-size: 25px;
+    }
+
+    .pagina-docente .encabezado-modulo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+    }
+
+    .pagina-docente .encabezado-modulo h2 {
+        font-size: 20px;
+    }
+
+    .pagina-docente .encabezado-modulo > .btn {
+        width: 100%;
+    }
+
+    .pagina-docente .bienvenida {
+        padding: 22px;
+        min-height: auto;
+        gap: 0;
+    }
+
+    .pagina-docente .bienvenida h2 {
+        font-size: 23px;
+    }
+
+    .pagina-docente .bienvenida p {
+        font-size: 13px;
+    }
+
+    .pagina-docente .icono-bienvenida {
+        display: none;
+    }
+
+    .pagina-docente .estadisticas {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .pagina-docente .tarjeta-estadistica {
+        min-height: 100px;
+        padding: 17px;
+    }
+
+    .pagina-docente .panel-docente {
+        padding: 15px;
+    }
+
+    .pagina-docente .selector-curso {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .pagina-docente .selector-curso .form-select,
+    .pagina-docente .selector-actividad {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .pagina-docente .rejilla-cursos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .pagina-docente .tarjeta-curso {
+        padding: 18px;
+    }
+
+    .pagina-docente .accesos-curso {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .pagina-docente .table thead th,
+    .pagina-docente .table tbody td {
+        padding: 12px 10px;
+    }
+
+    .pagina-docente .modal-header,
+    .pagina-docente .modal-body,
+    .pagina-docente .modal-footer {
+        padding: 17px;
+    }
+
+    .pagina-docente .pie-pagina {
+        padding: 17px 14px;
+        font-size: 11px;
+    }
+}
+
+
+/* 27. ACCESIBILIDAD: REDUCIR MOVIMIENTOS */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pagina-docente *,
+    .pagina-docente *::before,
+    .pagina-docente *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

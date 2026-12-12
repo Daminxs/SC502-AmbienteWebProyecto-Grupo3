@@ -1,313 +1,495 @@
 "use strict";
 
-/* =========================================
-   CAMPUS VIRTUAL - INICIO DE SESIÓN
-   ========================================= */
+/* =====================================================
+   CAMPUS VIRTUAL UNIVERSITARIO
+   INICIO DE SESIÓN
 
-console.log("Campus Virtual Universitario iniciado");
+   Autenticación mediante PHP y MySQL.
 
-// ==========================================
-// 1. ELEMENTOS DEL FORMULARIO
-// ==========================================
+   Roles admitidos:
+   - Administrador
+   - Docente
+   - Estudiante
+   ===================================================== */
 
-const formLogin = document.getElementById("formLogin");
+document.addEventListener("DOMContentLoaded", () => {
 
-const inputCorreo = document.getElementById("correoLogin");
+    // =====================================================
+    // 1. ELEMENTOS DEL FORMULARIO
+    // =====================================================
 
-const inputPassword = document.getElementById("passwordLogin");
+    const formulario = document.getElementById(
+        "formLogin"
+    );
 
-const btnIniciarSesion = document.getElementById(
-    "btnIniciarSesion"
-);
+    const correo = document.getElementById(
+        "correoLogin"
+    );
 
-const btnMostrarPassword = document.getElementById(
-    "btnMostrarPassword"
-);
+    const password = document.getElementById(
+        "passwordLogin"
+    );
 
-const mensajeLogin = document.getElementById("mensajeLogin");
+    const btnIniciarSesion = document.getElementById(
+        "btnIniciarSesion"
+    );
 
-// ==========================================
-// 2. MOSTRAR MENSAJES
-// ==========================================
+    const btnMostrarPassword = document.getElementById(
+        "btnMostrarPassword"
+    );
 
-function mostrarMensaje(mensaje, tipo) {
+    const mensajeLogin = document.getElementById(
+        "mensajeLogin"
+    );
 
-    mensajeLogin.textContent = mensaje;
+    // Verificar que el formulario exista.
 
-    mensajeLogin.className = "alert alert-" + tipo;
-}
-
-// ==========================================
-// 3. MOSTRAR Y OCULTAR CONTRASEÑA
-// ==========================================
-
-btnMostrarPassword.addEventListener("click", function () {
-
-    if (inputPassword.type === "password") {
-
-        inputPassword.type = "text";
-
-        btnMostrarPassword.innerHTML =
-            '<i class="bi bi-eye-slash"></i>';
-
-        btnMostrarPassword.setAttribute(
-            "aria-label",
-            "Ocultar contraseña"
-        );
-
-    } else {
-
-        inputPassword.type = "password";
-
-        btnMostrarPassword.innerHTML =
-            '<i class="bi bi-eye"></i>';
-
-        btnMostrarPassword.setAttribute(
-            "aria-label",
-            "Mostrar contraseña"
-        );
-    }
-});
-
-// ==========================================
-// 4. RESTAURAR BOTÓN DE INICIO DE SESIÓN
-// ==========================================
-
-function restaurarBotonLogin() {
-
-    btnIniciarSesion.disabled = false;
-
-    btnIniciarSesion.innerHTML = `
-        <i class="bi bi-box-arrow-in-right"></i>
-        Iniciar sesión
-    `;
-}
-
-// ==========================================
-// 5. REDIRECCIONAR SEGÚN ROL
-// ==========================================
-
-function redireccionarUsuario(rol) {
-
-    const rolNormalizado = String(rol ?? "")
-        .trim()
-        .toLowerCase();
-
-    if (rolNormalizado === "administrador") {
-
-        window.location.href = "./administrador.php";
-
-    } else if (rolNormalizado === "estudiante") {
-
-        window.location.href = "./estudiante.php";
-
-    } else if (rolNormalizado === "docente") {
-
-        mostrarMensaje(
-            "El panel docente todavía no está disponible.",
-            "warning"
-        );
-
-    } else {
-
-        mostrarMensaje(
-            "El usuario no tiene un rol válido.",
-            "danger"
-        );
-    }
-}
-
-// ==========================================
-// 6. VALIDAR INICIO DE SESIÓN
-// ==========================================
-
-formLogin.addEventListener("submit", async function (event) {
-
-    event.preventDefault();
-
-    // Evitar envíos repetidos.
-    if (btnIniciarSesion.disabled) {
-        return;
-    }
-
-    // ======================================
-    // 7. OBTENER DATOS DEL FORMULARIO
-    // ======================================
-
-    const correo = inputCorreo.value.trim();
-
-    const password = inputPassword.value;
-
-    // ======================================
-    // 8. VALIDAR CAMPOS OBLIGATORIOS
-    // ======================================
-
-    if (correo === "" || password === "") {
-
-        mostrarMensaje(
-            "Complete todos los campos para continuar.",
-            "danger"
-        );
+    if (
+        !formulario ||
+        !correo ||
+        !password ||
+        !btnIniciarSesion ||
+        !mensajeLogin
+    ) {
 
         return;
     }
 
-    // ======================================
-    // 9. VALIDAR CORREO ELECTRÓNICO
-    // ======================================
+    // =====================================================
+    // 2. CONFIGURACIÓN GENERAL
+    // =====================================================
 
-    if (!inputCorreo.checkValidity()) {
+    const API_LOGIN = "../api/login.php";
 
-        mostrarMensaje(
-            "Ingrese un correo electrónico válido.",
-            "danger"
-        );
+    const rutasPorRol = Object.freeze({
 
-        inputCorreo.focus();
+        administrador: "./administrador.php",
 
-        return;
-    }
+        docente: "./docente.php",
 
-    // ======================================
-    // 10. MOSTRAR ESTADO DE PROCESAMIENTO
-    // ======================================
+        estudiante: "./estudiante.php"
 
-    btnIniciarSesion.disabled = true;
+    });
 
-    btnIniciarSesion.innerHTML = `
-        <span
-            class="spinner-border spinner-border-sm"
-            role="status"
-            aria-hidden="true">
-        </span>
-        Validando...
-    `;
+    let iniciandoSesion = false;
 
-    // Ocultar mensajes anteriores.
-    mensajeLogin.textContent = "";
-    mensajeLogin.className = "alert d-none";
+    const contenidoOriginalBoton =
+        btnIniciarSesion.innerHTML;
 
-    try {
+    // =====================================================
+    // 3. MENSAJES DEL FORMULARIO
+    // =====================================================
 
-        // ==================================
-        // 11. ENVIAR DATOS A PHP
-        // ==================================
+    function mostrarMensaje(
+        mensaje,
+        tipo = "danger"
+    ) {
 
-        const respuesta = await fetch("../api/login.php", {
+        const tiposPermitidos = [
+            "success",
+            "danger",
+            "warning",
+            "info"
+        ];
 
-            method: "POST",
+        if (!tiposPermitidos.includes(tipo)) {
 
-            credentials: "same-origin",
-
-            cache: "no-store",
-
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-
-            body: JSON.stringify({
-                correoLogin: correo,
-                passwordLogin: password
-            })
-        });
-
-        // ==================================
-        // 12. VERIFICAR FORMATO DE RESPUESTA
-        // ==================================
-
-        const tipoContenido =
-            respuesta.headers.get("Content-Type") || "";
-
-        if (!tipoContenido.toLowerCase().includes(
-            "application/json"
-        )) {
-
-            throw new Error(
-                "El servidor PHP devolvió una respuesta no válida."
-            );
+            tipo = "danger";
         }
 
-        // ==================================
-        // 13. LEER RESPUESTA DE PHP
-        // ==================================
+        mensajeLogin.className =
+            `alert alert-${tipo}`;
 
-        const datos = await respuesta.json();
+        mensajeLogin.textContent =
+            String(mensaje ?? "");
 
-        // ==================================
-        // 14. PROCESAR ERRORES DEL SERVIDOR
-        // ==================================
+        mensajeLogin.setAttribute(
+            "role",
+            "alert"
+        );
+    }
 
-        // IMPORTANTE:
-        // Las respuestas 400, 401 y 403 no
-        // significan que la conexión falló.
-        //
-        // Debemos mostrar el mensaje enviado
-        // por el servidor PHP.
+    function limpiarMensaje() {
 
-        if (!respuesta.ok || datos.success !== true) {
+        mensajeLogin.className =
+            "alert d-none";
 
-            const mensajeError =
-                datos.mensaje ||
-                "No fue posible iniciar sesión.";
+        mensajeLogin.textContent = "";
+    }
 
-            mostrarMensaje(
-                mensajeError,
-                "danger"
-            );
+    // =====================================================
+    // 4. MOSTRAR U OCULTAR CONTRASEÑA
+    // =====================================================
 
-            return;
+    if (btnMostrarPassword) {
+
+        btnMostrarPassword.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        btnMostrarPassword.addEventListener(
+            "click",
+            () => {
+
+                const mostrar =
+                    password.type === "password";
+
+                password.type = mostrar
+
+                    ? "text"
+
+                    : "password";
+
+                const icono =
+                    btnMostrarPassword.querySelector("i");
+
+                if (icono) {
+
+                    icono.classList.toggle(
+                        "bi-eye",
+                        !mostrar
+                    );
+
+                    icono.classList.toggle(
+                        "bi-eye-slash",
+                        mostrar
+                    );
+                }
+
+                btnMostrarPassword.setAttribute(
+                    "aria-label",
+
+                    mostrar
+                        ? "Ocultar contraseña"
+                        : "Mostrar contraseña"
+                );
+
+                btnMostrarPassword.setAttribute(
+                    "aria-pressed",
+                    String(mostrar)
+                );
+            }
+        );
+    }
+
+    // =====================================================
+    // 5. ESTADO DEL BOTÓN DE ACCESO
+    // =====================================================
+
+    function establecerEstadoCarga(cargando) {
+
+        iniciandoSesion = cargando;
+
+        btnIniciarSesion.disabled = cargando;
+
+        correo.readOnly = cargando;
+
+        password.readOnly = cargando;
+
+        if (btnMostrarPassword) {
+
+            btnMostrarPassword.disabled = cargando;
         }
 
-        // ==================================
-        // 15. INICIO DE SESIÓN EXITOSO
-        // ==================================
-
-        mostrarMensaje(
-            datos.mensaje || "Inicio de sesión exitoso.",
-            "success"
+        formulario.setAttribute(
+            "aria-busy",
+            String(cargando)
         );
 
-        // Redireccionar al panel correspondiente.
-        redireccionarUsuario(datos.rol);
+        if (cargando) {
 
-    } catch (error) {
+            btnIniciarSesion.innerHTML = `
 
-        // ==================================
-        // 16. ERRORES DE CONEXIÓN O RESPUESTA
-        // ==================================
+                <span
+                    class="spinner-border spinner-border-sm me-2"
+                    aria-hidden="true"
+                ></span>
 
-        console.error(
-            "Error durante el inicio de sesión:",
-            error
-        );
+                Iniciando sesión...
 
-        // Los problemas de comunicación se
-        // diferencian de las credenciales
-        // incorrectas y cuentas desactivadas.
-
-        if (error instanceof TypeError) {
-
-            mostrarMensaje(
-                "No fue posible conectar con el servidor PHP.",
-                "danger"
-            );
+            `;
 
         } else {
 
+            btnIniciarSesion.innerHTML =
+                contenidoOriginalBoton;
+        }
+    }
+
+    // =====================================================
+    // 6. REDIRECCIÓN SEGÚN EL ROL AUTENTICADO
+    // =====================================================
+
+    function redirigirPorRol(rolRecibido) {
+
+        if (typeof rolRecibido !== "string") {
+
             mostrarMensaje(
-                error.message ||
-                "Ocurrió un error al procesar la respuesta.",
-                "danger"
+                "El servidor no devolvió un rol válido."
             );
+
+            return false;
         }
 
-    } finally {
+        const rol = rolRecibido
+            .trim()
+            .toLowerCase();
 
-        // ==================================
-        // 17. RESTAURAR BOTÓN
-        // ==================================
+        // Solo aceptar rutas predefinidas.
+        // Nunca utilizar una URL arbitraria enviada
+        // por el servidor o por el navegador.
 
-        restaurarBotonLogin();
+        if (
+            !Object.hasOwn(
+                rutasPorRol,
+                rol
+            )
+        ) {
+
+            mostrarMensaje(
+                "El usuario no tiene un rol autorizado."
+            );
+
+            return false;
+        }
+
+        window.location.replace(
+            rutasPorRol[rol]
+        );
+
+        return true;
     }
+
+    // =====================================================
+    // 7. PROCESAR INICIO DE SESIÓN
+    // =====================================================
+
+    formulario.addEventListener(
+        "submit",
+        async evento => {
+
+            evento.preventDefault();
+
+            // Evitar solicitudes duplicadas.
+
+            if (iniciandoSesion) {
+
+                return;
+            }
+
+            limpiarMensaje();
+
+            const correoIngresado =
+                correo.value.trim();
+
+            // No aplicar trim a la contraseña.
+            // Los espacios pueden formar parte de ella.
+
+            const passwordIngresado =
+                password.value;
+
+            // Validar campos obligatorios.
+
+            if (
+                correoIngresado === "" ||
+                passwordIngresado === ""
+            ) {
+
+                mostrarMensaje(
+                    "Debe ingresar el correo y la contraseña."
+                );
+
+                return;
+            }
+
+            if (!formulario.checkValidity()) {
+
+                formulario.reportValidity();
+
+                return;
+            }
+
+            establecerEstadoCarga(true);
+
+            let redireccionando = false;
+
+            try {
+
+                // =========================================
+                // 8. ENVIAR CREDENCIALES A PHP
+                // =========================================
+
+                const respuesta = await fetch(
+                    API_LOGIN,
+                    {
+
+                        method: "POST",
+
+                        credentials: "same-origin",
+
+                        cache: "no-store",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Accept":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            correoLogin:
+                                correoIngresado,
+
+                            passwordLogin:
+                                passwordIngresado
+
+                        })
+                    }
+                );
+
+                // =========================================
+                // 9. VALIDAR RESPUESTA DEL SERVIDOR
+                // =========================================
+
+                const tipoContenido =
+                    respuesta.headers.get(
+                        "Content-Type"
+                    ) || "";
+
+                if (
+                    !tipoContenido.toLowerCase()
+                        .includes("application/json")
+                ) {
+
+                    mostrarMensaje(
+                        "El servidor devolvió una respuesta inesperada."
+                    );
+
+                    return;
+                }
+
+                let resultado;
+
+                try {
+
+                    resultado =
+                        await respuesta.json();
+
+                } catch (error) {
+
+                    mostrarMensaje(
+                        "No fue posible interpretar la respuesta del servidor."
+                    );
+
+                    return;
+                }
+
+                // =========================================
+                // 10. COMPROBAR AUTENTICACIÓN
+                // =========================================
+
+                if (
+                    !respuesta.ok ||
+                    resultado?.success !== true ||
+                    resultado?.exito !== true
+                ) {
+
+                    const mensaje =
+
+                        typeof resultado?.mensaje === "string"
+
+                            ? resultado.mensaje
+
+                            : "No fue posible iniciar sesión.";
+
+                    mostrarMensaje(
+                        mensaje
+                    );
+
+                    return;
+                }
+
+                // =========================================
+                // 11. AUTENTICACIÓN EXITOSA
+                // =========================================
+
+                mostrarMensaje(
+
+                    "Inicio de sesión correcto.",
+
+                    "success"
+                );
+
+                // Limpiar la contraseña después
+                // de una autenticación exitosa.
+
+                password.value = "";
+
+                // La identidad y los permisos se
+                // administran mediante sesiones PHP.
+                //
+                // No almacenar credenciales, roles
+                // ni identificadores en localStorage
+                // o sessionStorage.
+
+                redireccionando =
+                    redirigirPorRol(
+                        resultado.rol
+                    );
+
+            } catch (error) {
+
+                // No mostrar información técnica
+                // ni datos sensibles del servidor.
+
+                mostrarMensaje(
+                    "No fue posible comunicarse con el servidor. Intente nuevamente."
+                );
+
+            } finally {
+
+                if (!redireccionando) {
+
+                    establecerEstadoCarga(false);
+                }
+            }
+        }
+    );
+
+    // =====================================================
+    // 12. LIMPIAR MENSAJES AL EDITAR CREDENCIALES
+    // =====================================================
+
+    correo.addEventListener(
+        "input",
+        limpiarMensaje
+    );
+
+    password.addEventListener(
+        "input",
+        limpiarMensaje
+    );
+
+    // Restaurar controles si el navegador recupera
+    // la página desde su historial.
+
+    window.addEventListener(
+        "pageshow",
+        evento => {
+
+            if (evento.persisted) {
+
+                establecerEstadoCarga(false);
+
+                limpiarMensaje();
+
+                password.value = "";
+            }
+        }
+    );
+
 });

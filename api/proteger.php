@@ -27,6 +27,17 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     exit("El servicio de sesiones no está disponible.");
 }
 
+// Evitar el almacenamiento en caché de
+// las respuestas de páginas protegidas.
+
+header(
+    "Cache-Control: no-store, no-cache, " .
+    "must-revalidate, max-age=0"
+);
+
+header("Pragma: no-cache");
+header("X-Content-Type-Options: nosniff");
+
 // =========================================
 // 2. CONFIGURACIÓN GENERAL
 // =========================================
@@ -54,6 +65,10 @@ function destruirSesionCampus(): void
 
     $_SESSION = [];
 
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        return;
+    }
+
     // Eliminar la cookie de sesión.
 
     if (ini_get("session.use_cookies")) {
@@ -76,10 +91,7 @@ function destruirSesionCampus(): void
 
     // Destruir la sesión del servidor.
 
-    if (session_status() === PHP_SESSION_ACTIVE) {
-
-        session_destroy();
-    }
+    session_destroy();
 }
 
 // =========================================
@@ -116,7 +128,9 @@ if (!in_array(
 
     http_response_code(500);
 
-    exit("El rol configurado para esta página no es válido.");
+    exit(
+        "El rol configurado para esta página no es válido."
+    );
 }
 
 // =========================================
@@ -131,7 +145,26 @@ if (
 
     destruirSesionCampus();
 
-    header("Location: " . $rutaLogin);
+    header("Location: " . $rutaLogin, true, 302);
+
+    exit();
+}
+
+// Obtener el identificador almacenado
+// en la sesión del servidor.
+
+$idSesion = $_SESSION["id_usuario"];
+
+// Verificar el tipo de dato.
+
+if (
+    !is_int($idSesion) &&
+    !is_string($idSesion)
+) {
+
+    destruirSesionCampus();
+
+    header("Location: " . $rutaLogin, true, 302);
 
     exit();
 }
@@ -139,7 +172,7 @@ if (
 // Validar el identificador del usuario.
 
 $idUsuario = filter_var(
-    $_SESSION["id_usuario"],
+    $idSesion,
     FILTER_VALIDATE_INT,
     [
         "options" => [
@@ -148,11 +181,14 @@ $idUsuario = filter_var(
     ]
 );
 
-if ($idUsuario === false) {
+if (
+    $idUsuario === false ||
+    $idUsuario === null
+) {
 
     destruirSesionCampus();
 
-    header("Location: " . $rutaLogin);
+    header("Location: " . $rutaLogin, true, 302);
 
     exit();
 }
@@ -309,25 +345,75 @@ if ($rolActual !== $rolRequerido) {
 }
 
 // =========================================
-// 12. AUTORIZAR ACCESO
+// 12. GENERAR TOKEN DE SEGURIDAD CSRF
 // =========================================
 
-// Evitar que las páginas protegidas queden
-// almacenadas en la caché del navegador.
+// Generar un token criptográficamente seguro
+// si la sesión todavía no dispone de uno válido.
+//
+// random_bytes(32) genera 256 bits aleatorios.
+// bin2hex() convierte el resultado en una
+// cadena hexadecimal de 64 caracteres.
 
-header(
-    "Cache-Control: no-store, no-cache, " .
-    "must-revalidate, max-age=0"
-);
+if (
+    !isset($_SESSION["csrf_token"]) ||
+    !is_string($_SESSION["csrf_token"]) ||
+    preg_match(
+        '/\A[a-f0-9]{64}\z/',
+        $_SESSION["csrf_token"]
+    ) !== 1
+) {
 
-header("Pragma: no-cache");
+    try {
+
+        $_SESSION["csrf_token"] = bin2hex(
+            random_bytes(32)
+        );
+
+    } catch (Throwable $error) {
+
+        error_log(
+            "Error al generar token CSRF: " .
+            $error->getMessage()
+        );
+
+        http_response_code(500);
+
+        exit(
+            "No fue posible inicializar " .
+            "la seguridad de la sesión."
+        );
+    }
+}
+
+// Token disponible para la página protegida.
+
+$csrfToken = $_SESSION["csrf_token"];
+
+// =========================================
+// 13. AUTORIZAR ACCESO
+// =========================================
 
 // Si llega hasta aquí:
 //
 // - La sesión existe.
+// - El identificador del usuario es válido.
 // - El usuario existe en MySQL.
 // - La cuenta está activa.
 // - El rol es válido.
 // - El usuario tiene los permisos necesarios.
+// - La sesión dispone de un token CSRF.
 //
 // La página protegida puede continuar.
+//
+// Las operaciones de escritura de las API
+// deben validar adicionalmente el token CSRF
+// y los permisos sobre cada recurso.
+//
+// Variables disponibles:
+//
+// $pdo
+// $idUsuario
+// $usuario
+// $rolActual
+// $csrfToken
