@@ -1,38 +1,61 @@
 <?php
-// Configuramos los encabezados HTTP para permitir el intercambio de datos con el frontend mediante JSON
-header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: POST");
-header("Access-Control-Allow-Headers: Content-Type");
+require_once __DIR__ . '/../config/sesion.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../helpers/response.php';
 
-// Capturamos la información enviada desde el formulario utilizando la solicitud fetch
-$data = json_decode(file_get_contents("php://input"), true);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    jsonResponse(['success' => false, 'message' => 'Método no permitido.'], 405);
+}
 
-// Extraemos el correo y la contraseña, aplicando una limpieza de espacios al correo
-$correo = trim($data['correoLogin'] ?? '');
+$data     = leerJsonBody();
+$correo   = limpiarTexto($data['correoLogin'] ?? '');
 $password = $data['passwordLogin'] ?? '';
 
-// Verificamos que los campos obligatorios no estén vacíos antes de continuar con la lógica
-if (empty($correo) || empty($password)) {
-    echo json_encode([
-        "success" => false,
-        "message" => "Por favor, complete todos los campos para continuar."
-    ]);
-    exit();
+if ($correo === '' || $password === '') {
+    jsonResponse(['success' => false, 'message' => 'Por favor, complete todos los campos para continuar.'], 400);
 }
 
-// implementaremos la conexión con la base de datos y la consulta SQL para validar al usuario
-// Respuesta temporal para comprobar que la comunicación entre el cliente y el servidor funciona correctamente
-if ($correo === "admin@universidad.com" && $password === "123456") {
-    echo json_encode([
-        "success" => true,
-        "message" => "Inicio de sesión exitoso.",
-        "rol" => "administrador"
-    ]);
-} else {
-    echo json_encode([
-        "success" => false,
-        "message" => "Credenciales incorrectas. Por favor, verifique sus datos."
-    ]);
+$usuario = dbSelectOne($pdo, "
+    SELECT u.id_usuario, u.id_rol, u.nombre, u.apellidos, u.correo, u.contrasena_hash, u.estado,
+           r.descripcion AS rol
+    FROM USUARIOS u
+    INNER JOIN ROLES r ON u.id_rol = r.id_rol
+    WHERE u.correo = :correo
+    LIMIT 1
+", ['correo' => $correo]);
+
+if (!$usuario) {
+    jsonResponse(['success' => false, 'message' => 'Credenciales incorrectas. Verifique sus datos.'], 401);
 }
-?>
+
+if (!(bool)$usuario['estado']) {
+    jsonResponse(['success' => false, 'message' => 'Esta cuenta se encuentra inactiva. Contacte al administrador.'], 403);
+}
+
+// Soporta tanto password_hash() como claves de prueba en texto plano
+$valida = password_verify($password, $usuario['contrasena_hash']) || hash_equals($usuario['contrasena_hash'], $password);
+
+if (!$valida) {
+    jsonResponse(['success' => false, 'message' => 'Credenciales incorrectas. Verifique sus datos.'], 401);
+}
+
+session_regenerate_id(true);
+$_SESSION['id_usuario'] = (int)$usuario['id_usuario'];
+$_SESSION['id_rol']     = (int)$usuario['id_rol'];
+$_SESSION['rol']        = $usuario['rol'];
+$_SESSION['nombre']     = $usuario['nombre'];
+$_SESSION['apellidos']  = $usuario['apellidos'];
+$_SESSION['correo']     = $usuario['correo'];
+
+$rutasRol = [
+    'Administrador' => 'paginas/administrador.php',
+    'Docente'       => 'paginas/docente.php',
+    'Estudiante'    => 'paginas/estudiante.php'
+];
+
+jsonResponse([
+    'success'  => true,
+    'message'  => 'Inicio de sesión exitoso.',
+    'rol'      => $usuario['rol'],
+    'redirect' => $rutasRol[$usuario['rol']] ?? 'index.html'
+]);

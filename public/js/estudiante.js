@@ -38,8 +38,16 @@ function mostrarErrorGlobal(mensaje) {
 }
 
 async function consultarAPI(accion, params = {}) {
+    const rutas = {
+        resumen_general: '../app/estudiante/cursos.php',
+        cursos: '../app/estudiante/cursos.php',
+        materiales: '../app/estudiante/cursos.php',
+        actividades: '../app/estudiante/actividades.php',
+        calificaciones_progreso: '../app/estudiante/calificaciones.php'
+    };
+    const urlBase = rutas[accion] || '../app/estudiante/cursos.php';
     const query = new URLSearchParams({ accion, ...params }).toString();
-    const resp = await fetch(`${API_URL}?${query}`);
+    const resp = await fetch(`${urlBase}?${query}`);
     const data = await resp.json();
     if (!data.success) {
         throw new Error(data.message || 'Error al obtener los datos.');

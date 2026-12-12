@@ -1,5 +1,8 @@
 <?php
 
+require_once __DIR__ . '/../app/config/sesion.php';
+exigirRolVista('Estudiante');
+
 session_start();
 
 $moduloActual = $_GET['modulo'] ?? 'inicio';

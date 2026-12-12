@@ -93,24 +93,28 @@ main {
 /* Caracteristicas */
 
 .caracteristicas {
-    margin-top: 30px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .caracteristica {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 18px;
+    padding-left: 12px;
+    border-left: 3px solid #17365d;
     color: #34465c;
     font-size: 15px;
 }
 
 .caracteristica i {
     color: #1d568c;
-    font-size: 22px;
+    font-size: 18px;
 }
 
-/* Tarjeta de inicio de sesion */
+/* Tarjeta de inicio de sesion y registro */
 
 .tarjeta-login {
     max-width: 470px;
@@ -213,7 +217,8 @@ label {
 
 /* Mensajes */
 
-#mensajeLogin {
+#mensajeLogin,
+#mensajeRegistro {
     font-size: 14px;
     margin-bottom: 15px;
 }
@@ -249,26 +254,4 @@ footer p {
     color: white;
     margin: 5px;
     font-size: 14px;
-}
-
-.caracteristicas {
-    margin-top: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.caracteristica {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-left: 12px;
-    border-left: 3px solid #17365d;
-    color: #34465c;
-    font-size: 15px;
-}
-
-.caracteristica i {
-    color: #1d568c;
-    font-size: 18px;
 }
