@@ -1,0 +1,97 @@
+
+.panel-superficie {
+    background: #fff;
+    border: 1px solid #e5ebf2;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(31, 55, 82, 0.04);
+}
+
+.titulo-tarjeta {
+    font-size: 16px;
+    font-weight: bold;
+    color: #203b5d;
+}
+
+.subtitulo-tarjeta {
+    font-size: 12px;
+    color: #8490a0;
+}
+
+.card-curso-estudiante {
+    background: #fff;
+    border: 1px solid #e5ebf2;
+    border-radius: 13px;
+    padding: 22px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.2s;
+    box-shadow: 0 3px 12px rgba(31, 55, 82, 0.04);
+}
+
+.card-curso-estudiante:hover {
+    border-color: #52769d;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(31, 55, 82, 0.08);
+}
+
+.badge-codigo {
+    display: inline-block;
+    background: #e5effb;
+    color: #17365d;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.item-actividad {
+    background: #fff;
+    border: 1px solid #e5ebf2;
+    border-left: 4px solid #315b86;
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(31, 55, 82, 0.03);
+}
+
+.item-actividad.urgente {
+    border-left-color: #e09f3e;
+    background: #fffdf8;
+}
+
+.item-actividad.vencida {
+    border-left-color: #c94e58;
+    background: #fff9f9;
+}
+
+.item-actividad.completada {
+    border-left-color: #368367;
+}
+
+.nav-pills .nav-link {
+    color: #34455c;
+    font-weight: bold;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #17365d;
+    color: #fff;
+}
+
+.progress {
+    height: 9px;
+    border-radius: 10px;
+    background-color: #e9eef5;
+}
+
+.progress-bar {
+    background-color: #17365d;
+}
+
+.barra-lateral.open {
+    display: flex !important;
+}
