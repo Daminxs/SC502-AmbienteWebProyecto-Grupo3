@@ -1,8 +1,31 @@
 
-/* Configuracion general del CSS */
+
+/* =========================================
+   CAMPUS VIRTUAL UNIVERSITARIO
+   HOJA DE ESTILOS GENERAL
+   ========================================= */
+
+/* =========================================
+   1. VARIABLES INSTITUCIONALES
+   ========================================= */
+
+:root {
+    --color-primario: #17365d;
+    --color-secundario: #1d568c;
+    --color-hover: #24558a;
+    --color-fondo: #f3f6fa;
+    --color-texto: #263445;
+    --color-texto-secundario: #596779;
+    --color-claro: #e1ebf7;
+    --color-blanco: #ffffff;
+    --color-borde: #ced6e0;
+}
+
+/* =========================================
+   2. CONFIGURACION GENERAL
+   ========================================= */
 
 * {
-    font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
 }
 
@@ -12,58 +35,153 @@ html {
 
 body {
     margin: 0;
-    background-color: #f3f6fa;
-    color: #263445;
     min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* =========================================
+   3. PAGINA PRINCIPAL
+   ========================================= */
+
+.pagina-inicio {
     display: flex;
     flex-direction: column;
 }
 
-/* Encabezado */
-
-header {
-    background-color: #17365d;
-    padding: 30px 15px;
-    text-align: center;
-    width: 100%;
+.pagina-inicio main {
+    flex: 1;
 }
 
-#titulo {
-    color: white;
+/* Barra de navegacion */
+
+.pagina-inicio .barra-navegacion {
+    background-color: var(--color-primario);
+    padding: 16px 0;
+}
+
+.pagina-inicio .navbar-brand {
+    color: var(--color-blanco);
+    font-size: 21px;
+    font-weight: bold;
+    white-space: normal;
+}
+
+.pagina-inicio .navbar-nav .nav-link {
+    color: #dce6f2;
+    font-size: 14px;
+    margin: 0 8px;
+}
+
+.pagina-inicio .navbar-nav .nav-link:hover,
+.pagina-inicio .navbar-nav .nav-link:focus-visible {
+    color: var(--color-blanco);
+}
+
+.pagina-inicio .btn-acceso {
+    background-color: var(--color-blanco);
+    color: var(--color-primario);
+    font-weight: bold;
+    font-size: 14px;
+    padding: 9px 20px;
+    border-radius: 5px;
+}
+
+.pagina-inicio .btn-acceso:hover {
+    background-color: var(--color-claro);
+    color: var(--color-primario);
+}
+
+/* =========================================
+   4. PORTADA PRINCIPAL
+   ========================================= */
+
+.pagina-inicio .portada {
+    background-color: var(--color-primario);
+    padding: 105px 0;
+}
+
+.pagina-inicio .contenido-portada {
+    max-width: 760px;
+}
+
+.pagina-inicio .etiqueta-portada {
+    display: inline-block;
+    color: #dce6f2;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.pagina-inicio .portada h1 {
+    color: var(--color-blanco);
+    font-size: 46px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.pagina-inicio .portada p {
+    color: #dce6f2;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.pagina-inicio .btn-portada {
+    background-color: var(--color-blanco);
+    color: var(--color-primario);
+    border: 1px solid var(--color-blanco);
+    padding: 12px 22px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.pagina-inicio .btn-portada:hover {
+    background-color: var(--color-claro);
+    color: var(--color-primario);
+    border-color: var(--color-secundario);
+}
+
+/* =========================================
+   5. INFORMACION Y SERVICIOS
+   ========================================= */
+
+.pagina-inicio .seccion-informacion,
+.pagina-inicio .seccion-servicios {
+    padding: 75px 0;
+}
+
+.pagina-inicio .seccion-informacion {
+    background-color: var(--color-blanco);
+}
+
+.pagina-inicio .encabezado-seccion {
+    max-width: 760px;
+    margin-bottom: 35px;
+}
+
+.pagina-inicio .encabezado-seccion h2 {
+    color: var(--color-primario);
     font-size: 32px;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 15px;
 }
 
-header p {
-    color: #dce6f2;
-    margin: 0;
+.pagina-inicio .encabezado-seccion p {
+    color: var(--color-texto-secundario);
     font-size: 16px;
+    line-height: 1.7;
 }
 
-/* Contenido principal */
+/* Etiquetas compartidas */
 
-main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    padding: 50px 15px;
-}
-
-#inicio {
-    width: 100%;
-}
-
-/* Informacion del campus */
-
-.informacion-campus {
-    padding: 25px;
-}
-
-.etiqueta {
+.pagina-inicio .etiqueta,
+.pagina-login .etiqueta {
     display: inline-block;
-    background-color: #e1ebf7;
-    color: #17365d;
+    background-color: var(--color-claro);
+    color: var(--color-primario);
     padding: 8px 14px;
     border-radius: 20px;
     font-size: 13px;
@@ -71,48 +189,199 @@ main {
     margin-bottom: 20px;
 }
 
-#inicio h2 {
-    color: #17365d;
+/* Tarjetas de servicios */
+
+.pagina-inicio .tarjeta-servicio {
+    height: 100%;
+    background-color: var(--color-blanco);
+    border: 1px solid #e1e7ef;
+    border-radius: 8px;
+    padding: 28px;
+    transition: border-color 0.2s ease;
+}
+
+.pagina-inicio .tarjeta-servicio:hover {
+    border-color: var(--color-secundario);
+}
+
+.pagina-inicio .tarjeta-servicio h3 {
+    color: var(--color-primario);
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.pagina-inicio .tarjeta-servicio p {
+    color: var(--color-texto-secundario);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* =========================================
+   6. SECCION DE ACCESO
+   ========================================= */
+
+.pagina-inicio .seccion-acceso {
+    background-color: var(--color-claro);
+    padding: 65px 0;
+}
+
+.pagina-inicio .seccion-acceso h2 {
+    color: var(--color-primario);
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.pagina-inicio .seccion-acceso p {
+    color: var(--color-texto-secundario);
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   7. FOOTER DE PAGINA PRINCIPAL
+   ========================================= */
+
+.pagina-inicio footer {
+    background-color: var(--color-primario);
+    padding: 35px 0 20px;
+}
+
+.pagina-inicio .footer-contenido {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 25px;
+}
+
+.pagina-inicio .footer-contenido h3,
+.pagina-inicio .footer-contenido h4 {
+    color: var(--color-blanco);
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.pagina-inicio .footer-contenido p {
+    color: #dce6f2;
+    font-size: 14px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.pagina-inicio .footer-inferior {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pagina-inicio .footer-inferior p {
+    color: #dce6f2;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* =========================================
+   8. PAGINA DE INICIO DE SESION
+   ========================================= */
+
+.pagina-login {
+    display: flex;
+    flex-direction: column;
+}
+
+.pagina-login header {
+    background-color: var(--color-primario);
+    padding: 30px 15px;
+    text-align: center;
+    width: 100%;
+}
+
+.pagina-login #titulo {
+    color: var(--color-blanco);
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.pagina-login header p {
+    color: #dce6f2;
+    margin: 0;
+    font-size: 16px;
+}
+
+.pagina-login main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 50px 15px;
+}
+
+.pagina-login #inicio {
+    width: 100%;
+}
+
+/* =========================================
+   9. INFORMACION DEL CAMPUS EN LOGIN
+   ========================================= */
+
+.pagina-login .informacion-campus {
+    padding: 25px;
+}
+
+.pagina-login .informacion-campus h2 {
+    color: var(--color-primario);
     font-size: 34px;
     font-weight: bold;
     margin-bottom: 20px;
 }
 
-#inicio p {
-    color: #596779;
+.pagina-login .informacion-campus p {
+    color: var(--color-texto-secundario);
     font-size: 17px;
     line-height: 1.7;
 }
 
-#inicio .destacado {
-    color: #1d568c;
+.pagina-login .informacion-campus .destacado {
+    color: var(--color-secundario);
     font-weight: bold;
     margin-top: 15px;
 }
 
-/* Caracteristicas */
+/* Caracteristicas del campus */
 
-.caracteristicas {
-    margin-top: 30px;
+.pagina-login .caracteristicas {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.caracteristica {
+.pagina-login .caracteristica {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 18px;
+    padding-left: 12px;
+    border-left: 3px solid var(--color-primario);
     color: #34465c;
     font-size: 15px;
 }
 
-.caracteristica i {
-    color: #1d568c;
-    font-size: 22px;
+.pagina-login .caracteristica i {
+    color: var(--color-secundario);
+    font-size: 18px;
 }
 
-/* Tarjeta de inicio de sesion */
+/* =========================================
+   10. TARJETA DE INICIO DE SESION
+   ========================================= */
 
-.tarjeta-login {
+.pagina-login .tarjeta-login {
+    width: 100%;
     max-width: 470px;
     margin: auto;
     border: none;
@@ -120,15 +389,15 @@ main {
     box-shadow: 0 5px 25px rgba(23, 54, 93, 0.12);
 }
 
-.tarjeta-login .card-body {
+.pagina-login .tarjeta-login .card-body {
     padding: 35px;
 }
 
-.icono-login {
+.pagina-login .icono-login {
     width: 65px;
     height: 65px;
     background-color: #e8f0fa;
-    color: #17365d;
+    color: var(--color-primario);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -136,65 +405,69 @@ main {
     margin: 0 auto 18px;
 }
 
-.icono-login i {
+.pagina-login .icono-login i {
     font-size: 32px;
 }
 
-.card-title {
-    color: #17365d;
+.pagina-login .tarjeta-login .card-title {
+    color: var(--color-primario);
     font-size: 25px;
     font-weight: bold;
     margin-bottom: 10px;
 }
 
-.texto-login {
-    color: #788596;
+.pagina-login .texto-login {
+    color: var(--color-texto-secundario);
     font-size: 14px;
     margin-bottom: 30px;
 }
 
-/* Formulario */
+/* =========================================
+   11. FORMULARIO DE AUTENTICACION
+   ========================================= */
 
-form {
+.pagina-login #formLogin {
     width: 100%;
 }
 
-label {
+.pagina-login #formLogin label {
     color: #34465c;
     font-weight: bold;
     font-size: 14px;
     margin-bottom: 8px;
 }
 
-.input-group-text {
+.pagina-login #formLogin .input-group-text {
     background-color: #f1f4f8;
     color: #52677e;
-    border-color: #ced6e0;
+    border-color: var(--color-borde);
 }
 
-.form-control {
+.pagina-login #formLogin .form-control {
     padding: 11px;
-    border-color: #ced6e0;
+    border-color: var(--color-borde);
 }
 
-.form-control:focus {
+.pagina-login #formLogin .form-control:focus {
     border-color: #3978b8;
     box-shadow: 0 0 0 0.2rem rgba(57, 120, 184, 0.15);
 }
 
-.input-group .btn {
-    border-color: #ced6e0;
+.pagina-login #formLogin .input-group .btn {
+    border-color: var(--color-borde);
 }
 
-.input-group .btn:hover {
+.pagina-login #formLogin .input-group .btn:hover {
     background-color: #e8f0fa;
-    color: #17365d;
+    color: var(--color-primario);
 }
 
-/* Botones */
+/* =========================================
+   12. BOTON DE INICIO DE SESION
+   ========================================= */
 
-.btn.btn-primary {
-    background-color: #17365d;
+.pagina-login #btnIniciarSesion {
+    background-color: var(--color-primario);
     border: none;
     padding: 12px;
     font-weight: bold;
@@ -202,73 +475,178 @@ label {
     transition: background-color 0.2s ease;
 }
 
-.btn.btn-primary:hover {
-    background-color: #24558a;
+.pagina-login #btnIniciarSesion:hover {
+    background-color: var(--color-hover);
 }
 
-.btn.btn-primary:disabled {
+.pagina-login #btnIniciarSesion:disabled {
     background-color: #71869e;
     cursor: not-allowed;
 }
 
-/* Mensajes */
+/* =========================================
+   13. MENSAJES Y SEGURIDAD
+   ========================================= */
 
-#mensajeLogin {
+.pagina-login #mensajeLogin {
     font-size: 14px;
     margin-bottom: 15px;
+    overflow-wrap: anywhere;
 }
 
-/* Separador y seguridad */
-
-.separador-login {
+.pagina-login .separador-login {
     border-top: 1px solid #e5eaf0;
     margin: 25px 0 18px;
 }
 
-.texto-seguridad {
-    color: #788596;
+.pagina-login .texto-seguridad {
+    color: var(--color-texto-secundario);
     font-size: 12px;
     margin: 0;
 }
 
-.texto-seguridad i {
-    color: #1d568c;
+.pagina-login .texto-seguridad i {
+    color: var(--color-secundario);
     margin-right: 5px;
 }
 
-/* Footer */
+.pagina-login .enlace-regreso {
+    color: var(--color-secundario);
+    text-decoration: none;
+    font-size: 14px;
+}
 
-footer {
-    background-color: #17365d;
+.pagina-login .enlace-regreso:hover,
+.pagina-login .enlace-regreso:focus-visible {
+    text-decoration: underline;
+}
+
+/* =========================================
+   14. FOOTER DE INICIO DE SESION
+   ========================================= */
+
+.pagina-login footer {
+    background-color: var(--color-primario);
     text-align: center;
     padding: 22px 15px;
     margin-top: auto;
 }
 
-footer p {
-    color: white;
+.pagina-login footer p {
+    color: var(--color-blanco);
     margin: 5px;
     font-size: 14px;
 }
 
-.caracteristicas {
-    margin-top: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+/* =========================================
+   15. ACCESIBILIDAD
+   ========================================= */
+
+.pagina-inicio a:focus-visible,
+.pagina-inicio button:focus-visible,
+.pagina-login a:focus-visible,
+.pagina-login button:focus-visible {
+    outline: 3px solid #3978b8;
+    outline-offset: 3px;
 }
 
-.caracteristica {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-left: 12px;
-    border-left: 3px solid #17365d;
-    color: #34465c;
-    font-size: 15px;
+/* =========================================
+   16. ADAPTACION PARA TABLETAS
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .pagina-inicio .navbar-nav {
+        align-items: flex-start !important;
+        padding-top: 15px;
+    }
+
+    .pagina-inicio .navbar-nav .nav-link {
+        margin: 5px 0;
+    }
+
+    .pagina-inicio .btn-acceso {
+        margin-top: 10px;
+    }
+
+    .pagina-inicio .portada {
+        padding: 85px 0;
+    }
+
+    .pagina-inicio .portada h1 {
+        font-size: 38px;
+    }
 }
 
-.caracteristica i {
-    color: #1d568c;
-    font-size: 18px;
+/* =========================================
+   17. ADAPTACION PARA CELULARES
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .pagina-inicio .navbar-brand {
+        font-size: 17px;
+    }
+
+    .pagina-inicio .portada {
+        padding: 70px 0;
+    }
+
+    .pagina-inicio .portada h1 {
+        font-size: 32px;
+    }
+
+    .pagina-inicio .seccion-informacion,
+    .pagina-inicio .seccion-servicios {
+        padding: 55px 0;
+    }
+
+    .pagina-inicio .encabezado-seccion h2 {
+        font-size: 27px;
+    }
+
+    .pagina-inicio .seccion-acceso h2 {
+        font-size: 26px;
+    }
+
+    .pagina-inicio .footer-contenido,
+    .pagina-inicio .footer-inferior {
+        flex-direction: column;
+    }
+
+    .pagina-login #titulo {
+        font-size: 26px;
+    }
+
+    .pagina-login main {
+        padding: 30px 10px;
+    }
+
+    .pagina-login .informacion-campus {
+        padding: 10px;
+    }
+
+    .pagina-login .informacion-campus h2 {
+        font-size: 28px;
+    }
+
+    .pagina-login .tarjeta-login .card-body {
+        padding: 25px;
+    }
+}
+
+/* =========================================
+   18. PREFERENCIAS DE MOVIMIENTO
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .pagina-inicio .tarjeta-servicio,
+    .pagina-login #btnIniciarSesion {
+        transition: none;
+    }
 }
