@@ -9,11 +9,81 @@
 // =========================================
 
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+
+    if (!session_start()) {
+
+        http_response_code(500);
+
+        exit("No fue posible iniciar la sesión.");
+    }
+}
+
+// Verificar que la sesión esté disponible.
+
+if (session_status() !== PHP_SESSION_ACTIVE) {
+
+    http_response_code(500);
+
+    exit("El servicio de sesiones no está disponible.");
 }
 
 // =========================================
-// 2. VALIDAR CONFIGURACIÓN DE LA PÁGINA
+// 2. CONFIGURACIÓN GENERAL
+// =========================================
+
+// Roles permitidos dentro del sistema.
+
+$rolesPermitidos = [
+    "administrador",
+    "docente",
+    "estudiante"
+];
+
+// Ruta de acceso al inicio de sesión.
+// Funciona desde las carpetas HTML y paginas.
+
+$rutaLogin = "../HTML/index.html";
+
+// =========================================
+// 3. FUNCIÓN PARA DESTRUIR LA SESIÓN
+// =========================================
+
+function destruirSesionCampus(): void
+{
+    // Eliminar los datos de la sesión.
+
+    $_SESSION = [];
+
+    // Eliminar la cookie de sesión.
+
+    if (ini_get("session.use_cookies")) {
+
+        $parametros = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            "",
+            [
+                "expires" => time() - 42000,
+                "path" => $parametros["path"],
+                "domain" => $parametros["domain"],
+                "secure" => $parametros["secure"],
+                "httponly" => $parametros["httponly"],
+                "samesite" => $parametros["samesite"] ?? "Lax"
+            ]
+        );
+    }
+
+    // Destruir la sesión del servidor.
+
+    if (session_status() === PHP_SESSION_ACTIVE) {
+
+        session_destroy();
+    }
+}
+
+// =========================================
+// 4. VALIDAR CONFIGURACIÓN DE LA PÁGINA
 // =========================================
 
 // Cada página protegida debe definir
@@ -30,10 +100,27 @@ if (
     exit("Error de configuración del sistema.");
 }
 
-$rolRequerido = strtolower(trim($rolRequerido));
+// Normalizar el rol requerido.
+
+$rolRequerido = strtolower(
+    trim($rolRequerido)
+);
+
+// Verificar que el rol requerido sea válido.
+
+if (!in_array(
+    $rolRequerido,
+    $rolesPermitidos,
+    true
+)) {
+
+    http_response_code(500);
+
+    exit("El rol configurado para esta página no es válido.");
+}
 
 // =========================================
-// 3. VERIFICAR SESIÓN ACTIVA
+// 5. VERIFICAR SESIÓN ACTIVA
 // =========================================
 
 if (
@@ -42,13 +129,36 @@ if (
     empty($_SESSION["rol"])
 ) {
 
-    header("Location: /HTML/index.html");
+    destruirSesionCampus();
+
+    header("Location: " . $rutaLogin);
+
+    exit();
+}
+
+// Validar el identificador del usuario.
+
+$idUsuario = filter_var(
+    $_SESSION["id_usuario"],
+    FILTER_VALIDATE_INT,
+    [
+        "options" => [
+            "min_range" => 1
+        ]
+    ]
+);
+
+if ($idUsuario === false) {
+
+    destruirSesionCampus();
+
+    header("Location: " . $rutaLogin);
 
     exit();
 }
 
 // =========================================
-// 4. CONSULTAR EL USUARIO EN MYSQL
+// 6. CONSULTAR EL USUARIO EN MYSQL
 // =========================================
 
 try {
@@ -70,23 +180,31 @@ try {
         LIMIT 1
     ";
 
+    // Preparar la consulta.
+
     $consulta = $pdo->prepare($sql);
 
+    // Ejecutar la consulta.
+
     $consulta->execute([
-        ":id_usuario" => (int) $_SESSION["id_usuario"]
+        ":id_usuario" => $idUsuario
     ]);
+
+    // Obtener los datos del usuario.
 
     $usuario = $consulta->fetch(PDO::FETCH_ASSOC);
 
 } catch (Throwable $error) {
 
     // Registrar el error técnico.
+
     error_log(
         "Error al verificar sesión: " .
         $error->getMessage()
     );
 
     // No permitir acceso si MySQL falla.
+
     http_response_code(503);
 
     exit(
@@ -96,34 +214,12 @@ try {
 }
 
 // =========================================
-// 5. VERIFICAR QUE EL USUARIO EXISTA
+// 7. VERIFICAR QUE EL USUARIO EXISTA
 // =========================================
 
 if (!$usuario) {
 
-    // Invalidar los datos de sesión.
-    $_SESSION = [];
-
-    // Eliminar cookie de sesión.
-    if (ini_get("session.use_cookies")) {
-
-        $parametros = session_get_cookie_params();
-
-        setcookie(
-            session_name(),
-            "",
-            [
-                "expires" => time() - 42000,
-                "path" => $parametros["path"],
-                "domain" => $parametros["domain"],
-                "secure" => $parametros["secure"],
-                "httponly" => $parametros["httponly"],
-                "samesite" => $parametros["samesite"] ?? "Lax"
-            ]
-        );
-    }
-
-    session_destroy();
+    destruirSesionCampus();
 
     http_response_code(401);
 
@@ -134,7 +230,7 @@ if (!$usuario) {
 }
 
 // =========================================
-// 6. VERIFICAR ESTADO DEL USUARIO
+// 8. VERIFICAR ESTADO DEL USUARIO
 // =========================================
 
 // estado = 1 -> Activo
@@ -142,30 +238,7 @@ if (!$usuario) {
 
 if ((int) $usuario["estado"] !== 1) {
 
-    // Eliminar información de sesión.
-    $_SESSION = [];
-
-    // Eliminar cookie de sesión.
-    if (ini_get("session.use_cookies")) {
-
-        $parametros = session_get_cookie_params();
-
-        setcookie(
-            session_name(),
-            "",
-            [
-                "expires" => time() - 42000,
-                "path" => $parametros["path"],
-                "domain" => $parametros["domain"],
-                "secure" => $parametros["secure"],
-                "httponly" => $parametros["httponly"],
-                "samesite" => $parametros["samesite"] ?? "Lax"
-            ]
-        );
-    }
-
-    // Destruir la sesión.
-    session_destroy();
+    destruirSesionCampus();
 
     http_response_code(403);
 
@@ -177,28 +250,52 @@ if ((int) $usuario["estado"] !== 1) {
 }
 
 // =========================================
-// 7. ACTUALIZAR DATOS DE LA SESIÓN
+// 9. CONSULTAR EL ROL ACTUAL
 // =========================================
 
-// Consultar el rol vigente en MySQL.
+// Obtener el rol vigente desde MySQL.
 
 $rolActual = strtolower(
     trim((string) $usuario["rol"])
 );
 
-// Actualizar información de sesión.
-$_SESSION["id_usuario"] = (int) $usuario["id_usuario"];
+// Verificar que el usuario tenga un rol válido.
 
-$_SESSION["usuario"] = $usuario["correo"];
+if (!in_array(
+    $rolActual,
+    $rolesPermitidos,
+    true
+)) {
+
+    destruirSesionCampus();
+
+    http_response_code(403);
+
+    exit(
+        "Acceso denegado. " .
+        "El usuario no tiene un rol válido."
+    );
+}
+
+// =========================================
+// 10. ACTUALIZAR DATOS DE LA SESIÓN
+// =========================================
+
+$_SESSION["id_usuario"] =
+    (int) $usuario["id_usuario"];
+
+$_SESSION["usuario"] =
+    $usuario["correo"];
 
 $_SESSION["nombre"] = trim(
-    $usuario["nombre"] . " " . $usuario["apellidos"]
+    $usuario["nombre"] . " " .
+    $usuario["apellidos"]
 );
 
 $_SESSION["rol"] = $rolActual;
 
 // =========================================
-// 8. VERIFICAR PERMISOS DEL USUARIO
+// 11. VERIFICAR PERMISOS DEL USUARIO
 // =========================================
 
 if ($rolActual !== $rolRequerido) {
@@ -212,15 +309,25 @@ if ($rolActual !== $rolRequerido) {
 }
 
 // =========================================
-// 9. AUTORIZAR ACCESO
+// 12. AUTORIZAR ACCESO
 // =========================================
 
+// Evitar que las páginas protegidas queden
+// almacenadas en la caché del navegador.
+
+header(
+    "Cache-Control: no-store, no-cache, " .
+    "must-revalidate, max-age=0"
+);
+
+header("Pragma: no-cache");
+
 // Si llega hasta aquí:
+//
 // - La sesión existe.
 // - El usuario existe en MySQL.
-// - Su cuenta está activa.
-// - Su rol es el correcto.
+// - La cuenta está activa.
+// - El rol es válido.
+// - El usuario tiene los permisos necesarios.
 //
 // La página protegida puede continuar.
-
-?>

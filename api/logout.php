@@ -9,17 +9,45 @@
 // =========================================
 
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+
+    if (!session_start()) {
+
+        http_response_code(500);
+
+        exit("No fue posible acceder a la sesión.");
+    }
+}
+
+// Verificar que la sesión esté disponible.
+
+if (session_status() !== PHP_SESSION_ACTIVE) {
+
+    http_response_code(500);
+
+    exit("El servicio de sesiones no está disponible.");
 }
 
 // =========================================
-// 2. ELIMINAR VARIABLES DE SESIÓN
+// 2. CONTROLAR LA CACHÉ DEL NAVEGADOR
+// =========================================
+
+header(
+    "Cache-Control: no-store, no-cache, " .
+    "must-revalidate, max-age=0"
+);
+
+header("Pragma: no-cache");
+
+header("Expires: 0");
+
+// =========================================
+// 3. ELIMINAR VARIABLES DE SESIÓN
 // =========================================
 
 $_SESSION = [];
 
 // =========================================
-// 3. ELIMINAR COOKIE DE SESIÓN
+// 4. ELIMINAR COOKIE DE SESIÓN
 // =========================================
 
 if (ini_get("session.use_cookies")) {
@@ -30,7 +58,7 @@ if (ini_get("session.use_cookies")) {
         session_name(),
         "",
         [
-            "expires" => time() - 3600,
+            "expires" => time() - 42000,
             "path" => $parametros["path"],
             "domain" => $parametros["domain"],
             "secure" => $parametros["secure"],
@@ -41,15 +69,27 @@ if (ini_get("session.use_cookies")) {
 }
 
 // =========================================
-// 4. DESTRUIR LA SESIÓN
+// 5. DESTRUIR LA SESIÓN DEL SERVIDOR
 // =========================================
 
-session_destroy();
+if (!session_destroy()) {
+
+    error_log(
+        "Campus Virtual: no fue posible destruir la sesión."
+    );
+
+    http_response_code(500);
+
+    exit("No fue posible cerrar la sesión correctamente.");
+}
 
 // =========================================
-// 5. REGRESAR AL LOGIN
+// 6. REGRESAR AL INICIO DE SESIÓN
 // =========================================
 
-header("Location: /HTML/index.html");
+// Ruta relativa compatible con proyectos
+// alojados dentro de subcarpetas del servidor.
+
+header("Location: ../HTML/index.html", true, 303);
 
 exit();
