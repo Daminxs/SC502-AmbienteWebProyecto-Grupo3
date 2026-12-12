@@ -672,16 +672,15 @@ textarea.form-control {
     margin-bottom: 25px;
 }
 
-.encabezado-modulo h2 {
-    font-size: 23px;
-    font-weight: bold;
-    color: #203b5d;
-    margin-bottom: 7px;
+.encabezado-modulo h2,
+.panel-cabecera h2 {
+    display: none;
 }
 
-.encabezado-modulo p {
-    color: #8490a0;
-    font-size: 13px;
+.encabezado-modulo p,
+.panel-cabecera p {
+    font-size: 15px;
+    color: #526176;
     margin: 0;
 }
 
@@ -883,15 +882,6 @@ textarea.form-control {
 
 .panel-cabecera .btn {
     flex-shrink: 0;
-}
-
-.panel-cabecera h2 {
-    display: none;
-}
-
-.panel-cabecera p {
-    margin: 0;
-    color: #718096;
 }
 
 .panel-superficie {
