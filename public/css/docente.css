@@ -1,0 +1,168 @@
+/* =====================================
+   ESTILOS DEL MÓDULO DOCENTE
+===================================== */
+
+.panel-docente {
+    background: #ffffff;
+    border: 1px solid #e5ebf2;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(31, 55, 82, 0.04);
+}
+
+.encabezado-seccion-docente {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.titulo-docente {
+    font-size: 16px;
+    font-weight: bold;
+    color: #203b5d;
+    margin: 0;
+}
+
+.subtitulo-docente {
+    font-size: 12px;
+    color: #78869a;
+    margin: 2px 0 0;
+}
+
+/* Tarjetas de grupos / cursos del docente */
+
+.tarjeta-grupo-docente {
+    background: #ffffff;
+    border: 1px solid #e5ebf2;
+    border-top: 4px solid #17365d;
+    border-radius: 13px;
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 3px 12px rgba(31, 55, 82, 0.04);
+}
+
+.tarjeta-grupo-docente:hover {
+    border-color: #315b86;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(31, 55, 82, 0.08);
+}
+
+.badge-grupo-docente {
+    display: inline-block;
+    background: #e5effb;
+    color: #17365d;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.badge-cupo {
+    display: inline-block;
+    background: #f1f6fb;
+    color: #34455c;
+    font-weight: bold;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #dce6f2;
+}
+
+/* Listado de actividades y entregas */
+
+.fila-actividad-docente {
+    background: #ffffff;
+    border: 1px solid #e5ebf2;
+    border-left: 4px solid #17365d;
+    border-radius: 10px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(31, 55, 82, 0.03);
+}
+
+.fila-actividad-docente.pendiente-revision {
+    border-left-color: #e09f3e;
+    background: #fffdf8;
+}
+
+.fila-actividad-docente.calificada {
+    border-left-color: #368367;
+}
+
+.fila-actividad-docente.inactiva {
+    border-left-color: #9aa6b5;
+    opacity: 0.85;
+}
+
+/* Badges de estado para entregas y calificaciones */
+
+.estado-entrega {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.estado-entrega.calificada {
+    background: #e3f5ee;
+    color: #236b4f;
+}
+
+.estado-entrega.pendiente {
+    background: #fff4df;
+    color: #9c6412;
+}
+
+.estado-entrega.tardia {
+    background: #fde8ea;
+    color: #a62c36;
+}
+
+/* Formulario y modal de calificación */
+
+.caja-entrega-estudiante {
+    background: #f3f6fa;
+    border: 1px solid #dce6f2;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #263445;
+    word-break: break-word;
+}
+
+.nota-destacada {
+    font-size: 15px;
+    font-weight: bold;
+    color: #17365d;
+}
+
+/* Mensajes de retroalimentación */
+
+#mensajeDocente {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Responsividad menú lateral en móviles */
+
+.barra-lateral.open {
+    display: flex !important;
+}
+
+@media (max-width: 768px) {
+    .panel-docente {
+        padding: 16px;
+    }
+
+    .encabezado-seccion-docente {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
