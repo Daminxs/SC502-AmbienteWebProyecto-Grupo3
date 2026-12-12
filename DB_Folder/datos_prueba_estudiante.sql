@@ -1,5 +1,27 @@
 USE campus_virtual;
 
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE MENSAJES;
+TRUNCATE TABLE AVISOS;
+TRUNCATE TABLE NOTIFICACIONES;
+TRUNCATE TABLE EVENTOS;
+TRUNCATE TABLE CALIFICACIONES;
+TRUNCATE TABLE ENTREGAS;
+TRUNCATE TABLE ACTIVIDADES;
+TRUNCATE TABLE MATERIALES;
+TRUNCATE TABLE MATRICULAS;
+TRUNCATE TABLE HORARIOS_GRUPO;
+TRUNCATE TABLE GRUPOS;
+TRUNCATE TABLE PRERREQUISITOS;
+TRUNCATE TABLE PLAN_CURSOS;
+TRUNCATE TABLE ESTUDIANTES_PROGRAMAS;
+TRUNCATE TABLE USUARIOS;
+TRUNCATE TABLE PERIODOS;
+TRUNCATE TABLE CURSOS;
+TRUNCATE TABLE PROGRAMAS;
+TRUNCATE TABLE ROLES;
+SET FOREIGN_KEY_CHECKS = 1;
+
 -- ============================================
 -- 1. ROLES BASE
 -- ============================================
@@ -26,7 +48,7 @@ INSERT IGNORE INTO USUARIOS (id_usuario, id_rol, nombre, apellidos, correo, cont
 (7, 3, 'Melissa', 'Porras Segura', 'melissa.porras804@campusdemo.edu', 'clave123', TRUE),
 (8, 3, 'Diego', 'Rojas Valverde', 'diego.rojas372@campusdemo.edu', 'alumno123', TRUE),
 (9, 3, 'Natalia', 'Gómez Quirós', 'natalia.gomez951@campusdemo.edu', 'pass123', TRUE),
-(10, 3, ' Esteban', 'Chaves Aguilar', 'esteban.chaves286@campusdemo.edu', 'clave123', TRUE),
+(10, 3, 'Esteban', 'Chaves Aguilar', 'esteban.chaves286@campusdemo.edu', 'clave123', TRUE),
 (11, 3, 'Paola', 'Brenes Alfaro', 'paola.brenes740@campusdemo.edu', 'alumno123', TRUE),
 
 -- Estudiante inactivo (para probar bloqueo de cuenta)
