@@ -1,4 +1,3 @@
-
 /* =====================================
    ESTILOS GENERALES
 ===================================== */
@@ -13,6 +12,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f1f6fb;
     color: #263247;
+    overflow-x: clip;
 }
 
 /* =====================================
@@ -23,6 +23,7 @@ body {
     display: flex;
     min-height: 100vh;
     width: 100%;
+    max-width: 100%;
 }
 
 /* =====================================
@@ -44,7 +45,7 @@ body {
     align-items: center;
     gap: 12px;
     padding: 25px 20px;
-    border-bottom: 1px solid rgba(255,255,255,.12);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
 }
 
 .marca-icono {
@@ -78,7 +79,7 @@ body {
     align-items: center;
     gap: 10px;
     padding: 20px;
-    border-bottom: 1px solid rgba(255,255,255,.12);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
 }
 
 .avatar {
@@ -98,16 +99,19 @@ body {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
 }
 
 .informacion-usuario strong {
     font-size: 13px;
     color: white;
+    word-break: break-word;
 }
 
 .informacion-usuario span {
     font-size: 11px;
     color: #cbd6e5;
+    word-break: break-all;
 }
 
 /* =====================================
@@ -161,7 +165,7 @@ body {
 
 .cerrar-sesion {
     padding: 18px;
-    border-top: 1px solid rgba(255,255,255,.12);
+    border-top: 1px solid rgba(255, 255, 255, .12);
 }
 
 .cerrar-sesion a {
@@ -185,6 +189,8 @@ body {
 .contenido-principal {
     flex: 1;
     min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
     display: flex;
     flex-direction: column;
 }
@@ -200,6 +206,8 @@ body {
     justify-content: space-between;
     padding: 15px 35px;
     gap: 15px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .encabezado h1 {
@@ -218,6 +226,8 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .estado-administrador {
@@ -241,6 +251,7 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 19px;
+    flex-shrink: 0;
 }
 
 /* =====================================
@@ -258,7 +269,7 @@ body {
     justify-content: space-between;
     overflow: hidden;
     margin-bottom: 35px;
-    box-shadow: 0 8px 22px rgba(23,54,93,.12);
+    box-shadow: 0 8px 22px rgba(23, 54, 93, .12);
 }
 
 .bienvenida > div:first-child {
@@ -287,13 +298,13 @@ body {
 .icono-bienvenida {
     width: 125px;
     height: 125px;
-    border: 2px solid rgba(255,255,255,.25);
+    border: 2px solid rgba(255, 255, 255, .25);
     border-radius: 25px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 45px;
-    color: rgba(255,255,255,.7);
+    color: rgba(255, 255, 255, .7);
     transform: rotate(8deg);
     margin-right: 25px;
     flex-shrink: 0;
@@ -306,13 +317,20 @@ body {
 .contenido-principal > .bienvenida,
 .contenido-principal > .estadisticas,
 .contenido-principal > .seccion-modulos,
-.contenido-principal > .contenido-modulo {
+.contenido-principal > .contenido-modulo,
+.contenido-principal > .panel-completo {
     margin-left: 35px;
     margin-right: 35px;
+    min-width: 0;
 }
 
-.contenido-principal > .bienvenida {
+.contenido-principal > .bienvenida,
+.contenido-principal > .panel-completo {
     margin-top: 35px;
+}
+
+.contenido-principal > .panel-completo {
+    margin-bottom: 35px;
 }
 
 /* =====================================
@@ -335,7 +353,8 @@ body {
     align-items: center;
     gap: 14px;
     color: #263247;
-    box-shadow: 0 3px 12px rgba(31,55,82,.04);
+    box-shadow: 0 3px 12px rgba(31, 55, 82, .04);
+    min-width: 0;
 }
 
 .estadistica-icono {
@@ -430,6 +449,7 @@ body {
     flex-direction: column;
     gap: 9px;
     transition: .2s;
+    min-width: 0;
 }
 
 .tarjeta-modulo > i {
@@ -463,7 +483,7 @@ body {
     background: #f8fbff;
     color: #17365d;
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(31,55,82,.08);
+    box-shadow: 0 5px 15px rgba(31, 55, 82, .08);
 }
 
 /* =====================================
@@ -482,7 +502,7 @@ body {
     border-radius: 14px;
     padding: 45px 30px;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(31,55,82,.05);
+    box-shadow: 0 4px 15px rgba(31, 55, 82, .05);
 }
 
 .modulo-vacio > i {
@@ -551,7 +571,7 @@ body {
 .form-control:focus,
 .form-select:focus {
     border-color: #52769d;
-    box-shadow: 0 0 0 3px rgba(82,118,157,.13);
+    box-shadow: 0 0 0 3px rgba(82, 118, 157, .13);
     background: white;
 }
 
@@ -611,6 +631,8 @@ textarea.form-control {
 
 .table-responsive {
     border-radius: 10px;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .table {
@@ -673,7 +695,8 @@ textarea.form-control {
     border: 1px solid #e5ebf2;
     border-radius: 13px;
     padding: 22px;
-    box-shadow: 0 3px 12px rgba(31,55,82,.04);
+    box-shadow: 0 3px 12px rgba(31, 55, 82, .04);
+    min-width: 0;
 }
 
 .filtros-usuarios {
@@ -708,7 +731,7 @@ textarea.form-control {
 
 .buscador-usuario input:focus {
     border-color: #52769d;
-    box-shadow: 0 0 0 3px rgba(82,118,157,.13);
+    box-shadow: 0 0 0 3px rgba(82, 118, 157, .13);
 }
 
 .filtros-usuarios .form-select {
@@ -834,130 +857,14 @@ textarea.form-control {
 }
 
 /* =====================================
-   RESPONSIVE
-===================================== */
-
-@media (max-width: 1100px) {
-    .estadisticas {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .filtros-usuarios {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .buscador-usuario {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 768px) {
-    .contenedor-administracion {
-        flex-direction: column;
-    }
-
-    .barra-lateral {
-        width: 100%;
-        min-height: auto;
-    }
-
-    .informacion-usuario {
-        display: none;
-    }
-
-    .menu {
-        padding-bottom: 10px;
-    }
-
-    .menu-titulo {
-        padding-top: 12px;
-    }
-
-    .cerrar-sesion {
-        padding: 12px 20px;
-    }
-
-    .encabezado {
-        padding: 15px 16px;
-    }
-
-    .encabezado h1 {
-        font-size: 19px;
-    }
-
-    .contenido-principal > .bienvenida,
-    .contenido-principal > .estadisticas,
-    .contenido-principal > .seccion-modulos,
-    .contenido-principal > .contenido-modulo {
-        margin-left: 16px;
-        margin-right: 16px;
-    }
-
-    .contenido-principal > .bienvenida {
-        margin-top: 20px;
-    }
-
-    .bienvenida {
-        padding: 25px;
-    }
-
-    .bienvenida h2 {
-        font-size: 21px;
-    }
-
-    .icono-bienvenida {
-        display: none;
-    }
-
-    .estadisticas {
-        grid-template-columns: 1fr;
-    }
-
-    .estadisticas-usuarios {
-        grid-template-columns: 1fr;
-    }
-
-    .rejilla-modulos {
-        grid-template-columns: 1fr;
-    }
-
-    .contenido-modulo {
-        margin-top: 20px;
-    }
-
-    .modulo-vacio {
-        padding: 25px 18px;
-    }
-
-    .pie-pagina {
-        padding: 15px;
-    }
-
-    .encabezado-modulo {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .filtros-usuarios {
-        grid-template-columns: 1fr;
-    }
-
-    .buscador-usuario {
-        grid-column: auto;
-    }
-
-    .tabla-usuarios {
-        padding: 14px;
-    }
-}
-
-/* =====================================
    COMPONENTES COMPARTIDOS DE PANELES
 ===================================== */
 
 .panel-completo {
     display: grid;
     gap: 22px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .panel-cabecera {
@@ -966,12 +873,20 @@ textarea.form-control {
     align-items: center;
     gap: 15px;
     flex-wrap: wrap;
+    min-width: 0;
+}
+
+.panel-cabecera > div {
+    min-width: 0;
+    flex: 1 1 240px;
+}
+
+.panel-cabecera .btn {
+    flex-shrink: 0;
 }
 
 .panel-cabecera h2 {
-    font-size: 1.45rem;
-    margin: 0 0 5px;
-    color: #17365d;
+    display: none;
 }
 
 .panel-cabecera p {
@@ -984,6 +899,8 @@ textarea.form-control {
     border-radius: 14px;
     padding: 22px;
     box-shadow: 0 3px 15px rgba(20, 45, 75, .07);
+    min-width: 0;
+    max-width: 100%;
 }
 
 .panel-filtros {
@@ -1090,6 +1007,7 @@ textarea.form-control {
     display: grid;
     place-items: center;
     font-size: 2rem;
+    flex-shrink: 0;
 }
 
 .tarjeta-rol {
@@ -1138,6 +1056,130 @@ textarea.form-control {
 .aviso-card p {
     margin-bottom: 8px;
     color: #59697b;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+    .estadisticas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtros-usuarios {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .buscador-usuario {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .contenedor-administracion {
+        flex-direction: column;
+    }
+
+    .barra-lateral {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .informacion-usuario {
+        display: none;
+    }
+
+    .menu {
+        padding-bottom: 10px;
+    }
+
+    .menu-titulo {
+        padding-top: 12px;
+    }
+
+    .cerrar-sesion {
+        padding: 12px 20px;
+    }
+
+    .encabezado {
+        padding: 15px 16px;
+    }
+
+    .encabezado h1 {
+        font-size: 19px;
+    }
+
+    .contenido-principal > .bienvenida,
+    .contenido-principal > .estadisticas,
+    .contenido-principal > .seccion-modulos,
+    .contenido-principal > .contenido-modulo,
+    .contenido-principal > .panel-completo {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .contenido-principal > .bienvenida,
+    .contenido-principal > .panel-completo {
+        margin-top: 20px;
+    }
+
+    .contenido-principal > .panel-completo {
+        margin-bottom: 20px;
+    }
+
+    .bienvenida {
+        padding: 25px;
+    }
+
+    .bienvenida h2 {
+        font-size: 21px;
+    }
+
+    .icono-bienvenida {
+        display: none;
+    }
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .estadisticas-usuarios {
+        grid-template-columns: 1fr;
+    }
+
+    .rejilla-modulos {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido-modulo {
+        margin-top: 20px;
+    }
+
+    .modulo-vacio {
+        padding: 25px 18px;
+    }
+
+    .pie-pagina {
+        padding: 15px;
+    }
+
+    .encabezado-modulo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filtros-usuarios {
+        grid-template-columns: 1fr;
+    }
+
+    .buscador-usuario {
+        grid-column: auto;
+    }
+
+    .tabla-usuarios {
+        padding: 14px;
+    }
 }
 
 @media (max-width: 700px) {
